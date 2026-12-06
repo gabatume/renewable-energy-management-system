@@ -1,10 +1,3 @@
--- =====================================================================
--- Renewable Energy Management System (REMS) - Nicosia
--- File 2/4 : DML - INSERT statements (populating the database)
--- Run after 01_ddl.sql
--- =====================================================================
-
--- ENERGY_SOURCE_TYPE
 INSERT INTO energy_source_type (source_name, description, co2_saving_kg_mwh) VALUES
     ('Solar', 'Photovoltaic panels converting sunlight to electricity', 450.0),
     ('Wind', 'Wind turbines driven by wind flow', 480.0),
@@ -12,7 +5,7 @@ INSERT INTO energy_source_type (source_name, description, co2_saving_kg_mwh) VAL
     ('Biogas', 'Gas from animal and food waste burned in a gas engine', 250.0),
     ('Geothermal', 'Underground heat used to drive turbines (no plant yet)', 400.0);
 
--- POWER_PLANT
+
 INSERT INTO power_plant (plant_name, source_type_id, location, capacity_mw, commission_date, status) VALUES
     ('Haspolat Solar Park', 1, 'Haspolat', 20.0, '2018-04-15', 'Active'),
     ('Alaykoy Solar Field', 1, 'Alaykoy', 15.0, '2020-05-05', 'Active'),
@@ -23,7 +16,6 @@ INSERT INTO power_plant (plant_name, source_type_id, location, capacity_mw, comm
     ('Ortakoy Wind Park', 2, 'Ortakoy', 8.0, '2022-02-14', 'Under Maintenance'),
     ('Nicosia Industrial Zone Solar', 1, 'Industrial Zone', 10.0, '2027-06-01', 'Planned');
 
--- EMPLOYEE (managers first, so that manager_id references already exist)
 INSERT INTO employee (first_name, last_name, email, phone, job_title, hire_date, salary, plant_id, manager_id) VALUES
     ('Ahmet', 'Yilmaz', 'ahmet.yilmaz@rems.com', '+90 533 111 2201', 'Plant Manager', '2015-02-01', 5200, 1, NULL),
     ('Elena', 'Georgiou', 'elena.georgiou@rems.com', '+90 533 111 2202', 'Plant Manager', '2016-08-15', 5400, 3, NULL),
@@ -40,7 +32,6 @@ INSERT INTO employee (first_name, last_name, email, phone, job_title, hire_date,
     ('Kerem', 'Yildiz', 'kerem.yildiz@rems.com', '+90 533 222 3310', 'Technician', '2023-08-01', 2450, 4, 1),
     ('Deniz', 'Erdem', 'deniz.erdem@rems.com', '+90 533 222 3311', 'Analyst', '2025-09-01', 3500, NULL, NULL);
 
--- ENERGY_PRODUCTION (monthly, June - November 2026)
 INSERT INTO energy_production (plant_id, production_month, energy_mwh, peak_output_mw, downtime_hours) VALUES
     (1, '2026-06-01', 3609.04, 19.17, 13.7),
     (1, '2026-07-01', 4088.32, 17.96, 1.7),
@@ -85,7 +76,6 @@ INSERT INTO energy_production (plant_id, production_month, energy_mwh, peak_outp
     (7, '2026-10-01', 244.25, 7.67, 349.7),
     (7, '2026-11-01', 306.68, 7.3, 332.5);
 
--- CUSTOMER
 INSERT INTO customer (customer_name, customer_type, location, email, contract_start) VALUES
     ('Nicosia Turkish Municipality', 'Government', 'City Centre', 'energy@lefkosa.gov.ct.tr', '2019-01-01'),
     ('Cyprus International University', 'Government', 'Haspolat', 'facilities@ciu.edu.tr', '2020-09-01'),
@@ -99,7 +89,6 @@ INSERT INTO customer (customer_name, customer_type, location, email, contract_st
     ('Ortakoy Residences', 'Residential', 'Ortakoy', NULL, '2025-03-01'),
     ('Haspolat Eco Village', 'Residential', 'Haspolat', 'hello@haspolateco.org', '2026-11-20');
 
--- ENERGY_SALE
 INSERT INTO energy_sale (customer_id, plant_id, sale_date, energy_mwh, price_per_mwh, payment_status) VALUES
     (6, 5, '2026-06-25', 1800.41, 99.75, 'Paid'),
     (9, 7, '2026-06-25', 110.89, 95.14, 'Paid'),
