@@ -1,0 +1,60 @@
+erDiagram
+    ENERGY_SOURCE_TYPE ||--o{ POWER_PLANT : "classifies"
+    POWER_PLANT |o--o{ EMPLOYEE : "employs"
+    POWER_PLANT ||--o{ ENERGY_PRODUCTION : "produces"
+    POWER_PLANT ||--o{ ENERGY_SALE : "supplies"
+    CUSTOMER ||--o{ ENERGY_SALE : "buys"
+    EMPLOYEE |o--o{ EMPLOYEE : "manages"
+
+    ENERGY_SOURCE_TYPE {
+        int source_type_id PK
+        varchar source_name UK
+        varchar description
+        numeric co2_saving_kg_mwh
+    }
+    POWER_PLANT {
+        int plant_id PK
+        varchar plant_name UK
+        int source_type_id FK
+        varchar location
+        numeric capacity_mw
+        date commission_date
+        varchar status
+    }
+    EMPLOYEE {
+        int employee_id PK
+        varchar first_name
+        varchar last_name
+        varchar email UK
+        varchar phone
+        varchar job_title
+        date hire_date
+        numeric salary
+        int plant_id FK
+        int manager_id FK
+    }
+    ENERGY_PRODUCTION {
+        int production_id PK
+        int plant_id FK
+        date production_month
+        numeric energy_mwh
+        numeric peak_output_mw
+        numeric downtime_hours
+    }
+    CUSTOMER {
+        int customer_id PK
+        varchar customer_name
+        varchar customer_type
+        varchar location
+        varchar email UK
+        date contract_start
+    }
+    ENERGY_SALE {
+        int sale_id PK
+        int customer_id FK
+        int plant_id FK
+        date sale_date
+        numeric energy_mwh
+        numeric price_per_mwh
+        varchar payment_status
+    }
