@@ -39,7 +39,6 @@ FROM   energy_production
 GROUP  BY production_month
 ORDER  BY production_month;
 
-)
 SELECT UPPER(c.customer_name)                        AS customer,
        CONCAT(c.customer_type, ' - ', c.location)    AS type_and_location,
        COUNT(s.sale_id)                              AS number_of_sales,
